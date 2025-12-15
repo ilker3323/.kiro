@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarif Bulucu - Malzemelerinle Tarif Keşfet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <h1>🍳 Tarif Bulucu</h1>
+                <p>Elindeki malzemelerle neler yapabileceğini keşfet!</p>
+            </div>
+            <div class="header-right">
+                <div id="user-info" class="user-info" style="display: none;">
+                    <span id="welcome-text">Hoş geldin, <span id="username"></span>!</span>
+                    <button onclick="logout()" class="logout-btn">Çıkış</button>
+                </div>
+                <div id="auth-buttons" class="auth-buttons">
+                    <button onclick="showLoginModal()" class="auth-btn">Giriş Yap</button>
+                    <button onclick="showRegisterModal()" class="auth-btn register">Kayıt Ol</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="ingredients-section">
+            <h2>Malzemelerinizi Seçin</h2>
+            <div class="ingredient-input">
+                <input type="text" id="ingredient-search" placeholder="Malzeme ara (örn: domates, soğan...)">
+                <button onclick="addIngredient()">Ekle</button>
+            </div>
+            <div class="selected-ingredients" id="selected-ingredients">
+                <h3>Seçili Malzemeler:</h3>
+                <div class="ingredients-list" id="ingredients-list"></div>
+            </div>
+        </section>
+
+        <section class="recipes-section">
+            <h2>Önerilen Tarifler</h2>
+            <div class="recipes-grid" id="recipes-grid">
+                <!-- Tarifler buraya dinamik olarak eklenecek -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Giriş Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content auth-modal">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <h2>🔐 Giriş Yap</h2>
+            <form id="loginForm" onsubmit="login(event)">
+                <div class="form-group">
+                    <label for="loginEmail">E-posta:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Şifre:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Giriş Yap</button>
+            </form>
+            <p class="auth-switch">Hesabın yok mu? <a href="#" onclick="showRegisterModal()">Kayıt ol</a></p>
+        </div>
+    </div>
+
+    <!-- Kayıt Modal -->
+    <div id="registerModal" class="modal" style="display: none;">
+        <div class="modal-content auth-modal">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <h2>📝 Kayıt Ol</h2>
+            <form id="registerForm" onsubmit="register(event)">
+                <div class="form-group">
+                    <label for="registerName">Ad Soyad:</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">E-posta:</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Şifre:</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                </div>
+                <button type="submit" class="auth-submit-btn">Kayıt Ol</button>
+            </form>
+            <p class="auth-switch">Zaten hesabın var mı? <a href="#" onclick="showLoginModal()">Giriş yap</a></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
